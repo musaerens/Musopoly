@@ -253,6 +253,9 @@ body.landon{overflow:hidden}body.landon .tabbar{display:none}
 .ce.ceoff{opacity:.5}.ce.rare{border-color:#b04dff!important;box-shadow:0 0 10px #b04dff55}.ce textarea{width:100%;font:inherit;background:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;padding:8px}
 .ceeff{flex-wrap:nowrap}.ceeff select{flex:1;min-width:0}.ceeff input{width:96px;flex:none}.ceeff span{flex:1;min-width:0}.ceeff span select{width:100%}
 .ceh{margin:14px 0 2px;font-size:1em;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.ccard.debtc{margin-top:16px;background:linear-gradient(135deg,#3a0610,#6b0a1c)!important;color:#ffe3e6!important;border:1px solid #ff2d55;box-shadow:0 0 18px #ff2d5588;animation:dpulse 1.6s ease-in-out infinite}
+.ccard.debtc b{color:#fff;letter-spacing:.06em}.ccard.debtc small{display:block;margin-top:6px;opacity:.9}
+@keyframes dpulse{50%{box-shadow:0 0 30px #ff2d55cc}}.acts.dacts{margin-top:10px}
 </style>
 </head>
 <body>
@@ -2879,7 +2882,7 @@ function buildSheet(){if(!needSel())return;const mine=S.props.map((p,k)=>[p,k]).
 function resetGame(msg){S.players.forEach(q=>{q.cash=S.start;q.debt=0;q.spins=q.role==='lucky'?1:0;q.owes=null;q.pos=0;q.jailed=false;q.jt=0});S.land=null;S.card=null;S.offers=[];S.over=null;S.spin=null;S.bk=0;S.props.forEach(p=>{p.owner=null;p.h=0;p.m=false});S.log=[];
   S.turn=0;S.rolled=false;S.dbl=0;S.timeUp=false;S.endAt=S.opt.limit?Date.now()+S.opt.limit*60e3:null;sel=0;pendingProp=null;log(msg);
   if(S.opt.deal){const fr=S.props.map((p,i)=>i).filter(i=>!special(S.props[i]));for(let i=fr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fr[i],fr[j]]=[fr[j],fr[i]]}S.players.forEach((q,k)=>{for(let x=0;x<2&&fr.length;x++)S.props[fr.pop()].owner=k});log('Her oyuncuya 2 rastgele tapu dağıtıldı')}}
-function endTurn(){if(!S.players.length)return;if(tracking()&&pending(S.turn)&&!C.skip){toast('Önce bu karedeki işlem bitmeli (satın alma kararı, kira ya da vergi)');beep(false);openLand(S.turn);return}
+function endTurn(){if(!S.players.length)return;{const q=P(S.turn);if(q&&q.cash<0){if(C.skip)note(S.turn,dlockMsg(q));else{toast(`${q.name} borç modunda: borcunu kapatmadan sıra geçmez. Gerekirse İpotek & iflas ekranından iflas ettir.`);beep(false)}save();return}}if(tracking()&&pending(S.turn)&&!C.skip){toast('Önce bu karedeki işlem bitmeli (satın alma kararı, kira ya da vergi)');beep(false);openLand(S.turn);return}
   S.turn=(S.turn+1)%S.players.length;S.rolled=false;S.dbl=0;S.land=null;S.tseq=(S.tseq||0)+1;sel=S.turn;pendingProp=null;
   lcd('SIRA',P(sel).name,S.opt.dice||tracking()?(P(sel).jailed?'Hapiste: ₺50 öde ya da çift için zar at':'Zar at'):'Zarını at ve oyna');beep();save();render()}
 const FACE=['','⚀','⚁','⚂','⚃','⚄','⚅'];
@@ -3216,6 +3219,7 @@ function cardEditor(dr,back){back=back||cardEditor.back||close;cardEditor.back=b
     const n=k===2?+(sh.querySelector(`[data-ug="${j}"]`)||{}).value:+ni.value,x=sh.querySelector(`[data-ux="${j}"]`).value.trim(),pv=sh.querySelector(`[data-up="${j}"]`);if(pv)pv.textContent='Önizleme: '+(x||effTxt(e2,n))};
 }
 function roll2(t,remote){const q=P(t);
+  if(q&&q.cash<0){note(t,dlockMsg(q));if(!remote){toast(`${q.name} borç modunda: önce ${fmt(-q.cash)} borcunu kapatmalı`);beep(false)}save();return}
   if(pending(t)){note(t,'Önce bu karedeki işlemi bitir');if(!remote){toast('Önce bu karedeki işlemi bitir');beep(false)}save();return}
   if(S.rolled){note(t,'Bu tur zar atıldı, sırayı bitir');if(!remote){toast('Bu tur zar atıldı. Sırayı bitir.');beep(false)}save();return}
   snap();const d1=1+Math.floor(Math.random()*6),d2=1+Math.floor(Math.random()*6),dbl=d1===d2,tot=d1+d2;S.lastRoll=[d1,d2];S.lastDice=tot;
@@ -3248,8 +3252,10 @@ async function verifyReq(m,tk){try{const {sig,...rest}=m;if(!sig)return false;re
 /* --- v3: kendi kendine işlemler (imzalı istek ya da bankacının kendi oyuncusu) --- */
 const AUTO=new Set(['roll','buyL','pass','rentL','tax','jailpay','end','fly','build','sellh','mort','loan','loanpay','pay','wheel','bankrupt','trade','tradeAcc','tradeRej','tradeCancel','rareGo','rarePass']);const lastTs={};
 const nt=(k,t)=>{note(k,t);save()};
+const DLOCK=new Set(['roll','end','buyL','build','wheel','jailpay','fly']);
+const dlockMsg=q=>`Borç modundasın: önce ${fmt(-q.cash)} borcunu kapat (ev sat, ipotek, takas ya da kredi)`;
 function execAuto(k,m){const q=P(k),d=m.d||{},L=S.land,mine=L&&L.k===k;if(!q)return;C.skip=true;
-  try{
+  try{if(q.cash<0&&DLOCK.has(m.type))return nt(k,dlockMsg(q));
   const own=i=>S.props[i]&&S.props[i].owner===k;
   switch(m.type){
   case 'build':{const i=+d.p;if(!own(i))return nt(k,'Bu tapu senin değil');const e=canBuild(i);if(e)return nt(k,e);if(q.cash<HCOST[S.props[i].color])return nt(k,'Para yetmiyor');return build(i)}
@@ -3333,13 +3339,17 @@ function rpv(){rpv.pending=false;const el=$('pv');viewSync();const room=MODE==='
   const me=P(MYI),my=S.props.map((p,k)=>[p,k]).filter(([p])=>p.owner===MYI),tn=P(S.turn);
   el.innerHTML=`<section class="unit"><div class="unit-top"><span class="brand">${esc(me.name)}</span><span class="pill${MODE==='bank'||pStatus==='bağlı'?' on':''}">${MODE==='bank'?'Bankacı':esc(pStatus)}</span></div>
   <div class="lcd"><div class="l1">${esc(ROLES[me.role]?ROLES[me.role][0]:'')} · ${S.turn===MYI?'SIRA SENDE':'Sıra: '+esc(tn?tn.name:'')}</div><div class="l2${MINE&&MINE.c<0?' neg':''}">${MINE?esc(fmt(MINE.c)):'₺ ••••'}</div><div class="l3">${MINE&&MINE.d?'Kredi borcu '+esc(fmt(MINE.d))+' · ':''}${me.spins?me.spins+' çark hakkı':'Çark hakkı yok'}</div></div></section>
-  ${turnPanel()}${offersHtml()}
+  ${debtPanel()}${turnPanel()}${offersHtml()}
   <h2>İşlemler</h2><div class="acts">${ACTS().map(([k,a,b])=>`<button data-a="${k}"${k==='bankrupt'?' class="red"':''}><b>${a}</b><span>${b}</span></button>`).join('')}</div>
   <h2>Tapularım</h2>${my.length?`<div class="props">${my.map(([p,k])=>propBtn(p,k)).join('')}</div>`:'<p class="hint">Henüz tapun yok.</p>'}
   <h2>Oyuncular</h2><div class="players">${S.players.map((q,k)=>`<div class="pc${k===MYI?' sel':''}">${k===S.turn?'<span class="turnb">SIRA</span>':''}<div class="strip" style="background:${PCOL[k%6]}"></div><div class="nm">${pawnSVG(k,18)}${esc(q.name)}</div><div class="rl">${esc(ROLES[q.role]?ROLES[q.role][0]:'')}</div><div class="bal">${k===MYI&&MINE?esc(fmt(MINE.c)):'₺ ••••'}</div><div class="sp">${S.opt.track?(q.jailed?'Hapiste · ':'')+esc(sqName(q.pos||0))+' · ':''}${S.props.filter(p=>p.owner===k).length} tapu${q.spins?' · '+q.spins+' çark hakkı':''}</div></div>`).join('')}</div>
   <div class="row" style="margin-top:18px"><button class="b-ghost" id="fxT" style="color:#fff;border-color:#ffffff55">Efektler: ${FXON?'açık':'kapalı'}</button><button class="b-ghost" id="fxG" style="color:#fff;border-color:#ffffff55">İyi efekti dene</button><button class="b-ghost" id="fxB" style="color:#fff;border-color:#ffffff55">Kötü efekti dene</button><button class="b-ghost" id="fsBtn" style="color:#fff;border-color:#ffffff55">Tam ekran</button><button class="b-ghost" id="sndT" style="color:#fff;border-color:#ffffff55">Ses: ${SNDON?'açık':'kapalı'}</button></div>
   <h2>Son işlemler</h2><div class="log">${S.log.slice(0,8).map(t=>`<div>${esc(t)}</div>`).join('')||'<div>Henüz işlem yok.</div>'}</div>${MODE==='bank'?`<p class="hint">Bu telefon bankacı. Oyuncu telefonlarını Banka sekmesi → Telefonlar ile bağla.</p>`:pvFoot()}`}
 const pvFoot=()=>`<p class="hint">Oda ${esc(ME.room)} · İşlemlerin bankacının telefonunda işlenir.</p><div class="col"><button id="toBank" class="b-ghost">Bu telefonu bankacı yap</button></div>`;
+function debtPanel(){if(!MINE||MINE.c>=0)return '';const d=-MINE.c;
+  const L=MINE.c+S.props.reduce((s,p)=>p.owner!==MYI?s:s+(p.h||0)*(HCOST[p.color]||0)/2+(p.m?0:mVal(p)),0);
+  return `<div class="ccard debtc"><b>BORÇ MODU · ${esc(fmt(d))}</b>Borcunu kapatmadan zar atamaz, sırayı bitiremez, tapu alamaz, inşaat yapamaz ve çark çeviremezsin. Ev sat, ipotek et, takas yap ya da kredi çek; bakiye ₺0'a çıkınca kilit kendiliğinden kalkar.<br><small>${L>=0?`Binalarını satıp tapularını ipotek etsen ${esc(fmt(L))} artıya geçersin.`:`Her şeyini satsan bile ${esc(fmt(-L))} eksik kalıyor: takas dene ya da iflas et.`}</small></div>
+  <div class="acts dacts">${[['sellh','Ev sat','yarı fiyatına'],['mort','İpotek','tapu karşılığı'],['trade','Takas','teklif gönder'],['loan','Kredi','₺300'],...(L<0?[['bankrupt','İflas','oyundan çık']]:[])].map(([k,a,b])=>`<button data-a="${k}"${k==='bankrupt'?' class="red"':''}><b>${a}</b><span>${b}</span></button>`).join('')}</div>`}
 function turnPanel(){const g=GV();if(!S.opt.track)return '';const me=P(MYI),L=g.ld,my=S.turn===MYI;
   if(!my){const tn=P(S.turn);return `<div class="ccard" style="background:var(--card);color:var(--ink);margin-top:16px"><b>Sıra: ${esc(tn?tn.name:'')}</b>Konumun: ${esc(sqName(me.pos||0))}${me.jailed?' (hapiste)':''}</div>`}
   const dice=g.lr?`${FACE[g.lr[0]]} ${FACE[g.lr[1]]} = ${g.lr[0]+g.lr[1]}`:'';let h='',b=[];const w=rpv.wait;rpv.wait=null;
@@ -3358,6 +3368,7 @@ function turnPanel(){const g=GV();if(!S.opt.track)return '';const me=P(MYI),L=g.
       else if(L.kind==='card'&&g.cd)h+=`${esc(g.cd.deck)}: <b style="display:inline;font-size:inherit">${esc(g.cd.title)}</b> · ${esc(g.cd.text)}`;
       else if(L.kind==='jail')h+='Hapistesin.';}
     if(!pend){if(!g.ro&&!me.jailed)b.push(['roll','Tekrar zar at (çift)','b-gold']);else b.push(['end','Sırayı bitir','b-gold'])}}
+  if(MINE&&MINE.c<0){const n=b.length;b=b.filter(([k])=>!DLOCK.has(k));if(b.length<n)h+='<br><i>Borcun kapanınca devam edebilirsin.</i>'}
   return `<div class="ccard" style="margin-top:16px">${h}${w?'<br><i>İşleniyor…</i>':''}</div><div class="col">${b.map(([k,t,c])=>`<button data-g="${k}" class="${c}" style="min-height:56px;font-size:17px">${t}</button>`).join('')}</div>`}
 function pvClick(e){const t=e.target.closest('button');if(!t)return;if(t.id==='toBank')return toBank();
   if(t.id==='fsBtn')return goFull(false);if(t.id==='sndT'){SNDON=!SNDON;try{localStorage.setItem('muso3-snd',SNDON?'1':'0')}catch(e){}if(SNDON)sfx('turn');return rpv()}if(t.id==='fxT'){FXON=!FXON;try{localStorage.setItem('muso3-fx',FXON?'1':'0')}catch(e){}return rpv()}if(t.id==='fxG'){const f=FXON;FXON=true;fxPlay(true,3,'SET TAMAM!','Böyle görünecek');FXON=f;return}if(t.id==='fxB'){const f=FXON;FXON=true;fxPlay(false,3,'KİRA ÖDEDİN','−₺550');FXON=f;return}if(MYI<0||(MODE!=='bank'&&!G))return;
@@ -3569,7 +3580,7 @@ function toBank(){try{localStorage.setItem('muso3-mode','bank')}catch(e){}locati
 
 /* --- render --- */
 function render(){
-  $('players').innerHTML=S.players.map((q,k)=>`<button class="pc${sel===k?' sel':''}" data-p="${k}">${k===S.turn?'<span class="turnb">SIRA</span>':''}<div class="strip" style="background:${PCOL[k%6]}"></div><div class="nm">${esc(q.name)}</div><div class="rl">${ROLES[q.role][0]}${q.card?' · kartlı':''}</div>${tracking()?`<div class="sp">${q.jailed?'Hapiste · ':''}${esc(sqName(q.pos||0))}</div>`:''}<div class="bal${q.cash<0?' neg':''}">${balTxt(k)}</div>${q.cash<0?`<div class="debt">Borçlu! İpotek & iflas ekranına bak</div>`:''}${q.spins?`<div class="sp">Çark hakkı: ${q.spins}</div>`:''}${q.debt&&!S.opt.hide?`<div class="debt">Kredi borcu ${fmt(q.debt)}</div>`:''}</button>`).join('');
+  $('players').innerHTML=S.players.map((q,k)=>`<button class="pc${sel===k?' sel':''}" data-p="${k}">${k===S.turn?'<span class="turnb">SIRA</span>':''}<div class="strip" style="background:${PCOL[k%6]}"></div><div class="nm">${esc(q.name)}</div><div class="rl">${ROLES[q.role][0]}${q.card?' · kartlı':''}</div>${tracking()?`<div class="sp">${q.jailed?'Hapiste · ':''}${esc(sqName(q.pos||0))}</div>`:''}<div class="bal${q.cash<0?' neg':''}">${balTxt(k)}</div>${q.cash<0?`<div class="debt">Borç modunda: oynayamaz</div>`:''}${q.spins?`<div class="sp">Çark hakkı: ${q.spins}</div>`:''}${q.debt&&!S.opt.hide?`<div class="debt">Kredi borcu ${fmt(q.debt)}</div>`:''}</button>`).join('');
   const s=sel!==null?P(sel):null;
   $('actTitle').textContent=s?`İşlemler · ${s.name}`:'İşlemler';
   const A=[...(S.opt.dice||tracking()?[['dice','Zar at',S.rolled?'atıldı':(S.dbl?'tekrar at':P(S.turn).name)]]:[]),...(tracking()?[]:[['go','Başlangıç','+'+fmt(S.go)]]),['prop','Tapu','al / kira'],...(tracking()?[]:[['chance','Şans','kart çek']]),...(S.board==='odullu'?[['flight','Uçuş',s&&s.role==='flyer'?'bedava':fmt(S.flight)]]:[]),['pay','Ödeme','vergi, transfer'],...(S.opt.dice||tracking()?[]:[['six','6 attım','Gezgin +50']]),['wheel','Risk çarkı',s?(s.spins?s.spins+' hak':'hak gerekli'):'hak gerekli'],['trade','Takas','para, tapu, hak'],['loan','Kredi','₺300'],['build','İnşaat','ev / otel'],['mort','İpotek',s&&s.cash<0?'borç / iflas':'& iflas'],...(tracking()?[['pos','Konum','düzelt']]:[])];
