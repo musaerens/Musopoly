@@ -256,6 +256,24 @@ body.landon{overflow:hidden}body.landon .tabbar{display:none}
 .ccard.debtc{margin-top:16px;background:linear-gradient(135deg,#3a0610,#6b0a1c)!important;color:#ffe3e6!important;border:1px solid #ff2d55;box-shadow:0 0 18px #ff2d5588;animation:dpulse 1.6s ease-in-out infinite}
 .ccard.debtc b{color:#fff;letter-spacing:.06em}.ccard.debtc small{display:block;margin-top:6px;opacity:.9}
 @keyframes dpulse{50%{box-shadow:0 0 30px #ff2d55cc}}.acts.dacts{margin-top:10px}
+.mact{margin:10px 0;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,#ffd23f,#ffb300);color:#1a1200;box-shadow:0 0 18px #ffd23f88;font-size:14px;line-height:1.35}
+#mact:not(:empty){position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:6}
+.mact.debt{background:linear-gradient(135deg,#3a0610,#6b0a1c);color:#ffe3e6;box-shadow:0 0 18px #ff2d5588}
+.mact .mtx b{display:inline;font-size:15px}.mact .mtx>b:first-child{display:block;margin-bottom:2px}.mact .b-ghost{color:#1a1200!important;border-color:#1a120088!important;background:#fff5!important}.mact.debt .b-ghost{color:#fff!important}.mact .mtx .ccard{margin:6px 0 0!important;font-size:13px}
+.mact .mbtns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.mact .mbtns button{flex:1 1 40%;min-height:48px;font-size:16px;margin:0}
+.lside .mact{margin:8px 0;font-size:12px;padding:8px}.lside .mact .mbtns button{min-height:40px;font-size:14px;flex-basis:100%}
+#diceov{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;pointer-events:none;background:radial-gradient(circle at 50% 50%,#07031acc,#07031a55 55%,#0000 80%);transition:opacity .25s}
+#diceov[hidden]{display:none}#diceov.hide{opacity:0}
+#diceov .dname{font:800 clamp(16px,4.5vw,26px)/1.1 system-ui,sans-serif;color:#fff;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 0 10px #ff4fd8,0 0 22px #ff4fd8}
+#diceov .dsum{font:900 clamp(28px,9vw,56px)/1 system-ui,sans-serif;color:#ffe74a;text-shadow:0 0 12px #ffb300,0 0 28px #ffb300;opacity:0;transform:scale(.6);transition:all .2s}#diceov .dsum.on{opacity:1;transform:none}
+#diceov .dpair{display:flex;gap:clamp(18px,7vw,44px);perspective:800px}
+#diceov .die{--ds:clamp(64px,22vw,120px);width:var(--ds);height:var(--ds)}
+#diceov .cube{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+#diceov .face{position:absolute;inset:0;border-radius:18%;background:linear-gradient(145deg,#fff,#dcdcec);box-shadow:inset 0 0 14px #0003,0 0 18px #3de3ff66;display:grid;grid-template-rows:repeat(3,1fr);grid-template-columns:repeat(3,1fr);padding:13%;backface-visibility:hidden;box-sizing:border-box}
+#diceov .face i{width:72%;height:72%;margin:auto;border-radius:50%;background:#1a1030;box-shadow:inset 0 2px 3px #000a}#diceov .f1 i{background:#ff2d55;width:85%;height:85%}
+#diceov .f1{transform:translateZ(calc(var(--ds)/2))}#diceov .f6{transform:rotateY(180deg) translateZ(calc(var(--ds)/2))}
+#diceov .f2{transform:rotateY(90deg) translateZ(calc(var(--ds)/2))}#diceov .f5{transform:rotateY(-90deg) translateZ(calc(var(--ds)/2))}
+#diceov .f3{transform:rotateX(90deg) translateZ(calc(var(--ds)/2))}#diceov .f4{transform:rotateX(-90deg) translateZ(calc(var(--ds)/2))}
 </style>
 </head>
 <body>
@@ -299,7 +317,7 @@ body.landon{overflow:hidden}body.landon .tabbar{display:none}
 <div class="guide">
 <details open><summary>Oyunun amacı</summary><p>Tapuları al, ev ve otel dik, rakiplerden kira topla. Oyun ikinci oyuncu iflas edince (ya da süre limiti dolunca) biter. Kazanan, nakit + tapu ve bina değeri − kredi borcu toplamı en yüksek olandır.</p></details>
 <details><summary>Sekmeler</summary><ul><li><b>Ben:</b> Paran, sıra paneli, takas teklifleri ve işlemlerin.</li><li><b>Harita:</b> Herkesin konumu, tapuların sahipleri ve binalar. Bir kareye dokununca ayrıntısı açılır.</li><li><b>Banka:</b> Sadece bankacının telefonunda açılır: kurulum, telefonları bağlama, geri alma, konum düzeltme, açık artırma.</li></ul></details>
-<details><summary>Sıran gelince</summary><ol><li>Telefonun titrer, Ben sekmesinde <b>Zar at</b> çıkar.</li><li>Taşın otomatik ilerler; Başlangıç'tan geçince ₺200 alırsın.</li><li>Geldiğin kareye göre seçenekler çıkar: satın al, kira öde, vergi öde, kart çek.</li><li>Çift atarsan bir daha atarsın. Üst üste üç çift atarsan hapse girersin.</li><li>İşin bitince <b>Sırayı bitir</b>'e bas. Kira, vergi, satın alma ya da nadir kart kararı bekliyorsa sıra bitmez.</li></ol></details>
+<details><summary>Sıran gelince</summary><ol><li>Telefonun titrer, Ben sekmesinde <b>Zar at</b> çıkar.</li><li>Zarı <b>Harita</b> sekmesinden ya da yatay haritadan da atabilirsin; haritanın altında sıra paneli çıkar.</li><li>Zar atınca ekranda iki zar yuvarlanır; sonra piyon attığın sayı kadar kare kare yürür. Satın al, kira öde gibi seçenekler piyon durduktan sonra çıkar.</li><li>Taşın otomatik ilerler; Başlangıç'tan geçince ₺200 alırsın.</li><li>Geldiğin kareye göre seçenekler çıkar: satın al, kira öde, vergi öde, kart çek.</li><li>Çift atarsan bir daha atarsın. Üst üste üç çift atarsan hapse girersin.</li><li>Karedeki işin bitince sıra birkaç saniye içinde <b>kendiliğinden geçer</b>; beklemek istemezsen <b>Sırayı şimdi bitir</b>'e bas. Kira, vergi, satın alma ya da nadir kart kararı bekliyorsa ya da borç modundaysan sıra geçmez. (Bankacı Kurulum'dan <b>Sıra geçişi: Elle</b> seçerse eski usul çalışır.)</li></ol></details>
 <details><summary>Kareler</summary><ul><li><b>Sahipsiz tapu:</b> Satın al ya da “Almıyorum” de; bankacı açık artırma açar.</li><li><b>Başkasının tapusu:</b> Kira ödersin. İpotekli tapuda kira yoktur.</li><li><b>Şans / Kamu Fonu:</b> Kart çekilir ve ekranında açılır.</li><li><b>Gelir Vergisi:</b> ₺150 ödersin.</li><li><b>Hapse Gir:</b> Doğrudan hapse; Başlangıç parası yok.</li><li><b>Hapis:</b> ₺50 öde ya da çift için zar at. Üçüncü denemede çift gelmezse ₺50 ödeyip çıkarsın.</li><li><b>Otopark:</b> Dinlenme. Sık Uçan buradan istediği kareye bedava uçar.</li></ul></details>
 <details><summary>Şehirler, ev ve otel</summary><table class="gt"><tr><th>Şehir</th><th>Tapu</th><th>Ev</th></tr><tr><td>Paris</td><td>₺60-80</td><td>₺50</td></tr><tr><td>Londra</td><td>₺100-120</td><td>₺50</td></tr><tr><td>Tokyo</td><td>₺140-160</td><td>₺100</td></tr><tr><td>New York</td><td>₺180-200</td><td>₺150</td></tr><tr><td>Şangay & Singapur</td><td>₺220-240</td><td>₺150</td></tr><tr><td>Dubai</td><td>₺300-350</td><td>₺200</td></tr></table><ul><li>Bir şehrin bütün tapuları sendeyse boş tapuların kirası iki katına çıkar ve ev dikebilirsin.</li><li>Evler eşit dikilir. 4 evden sonraki inşaat otel olur; otelin bedeli bir evinkiyle aynıdır.</li><li>Arsa önce boştur; her evle bina yükselir, otelde tamamlanıp canlanır. Neon parlaması da seviyeyle artar.</li><li>Binalar bankaya yarı fiyatına satılır. Tam kira tablosu her tapunun ekranında yazar.</li></ul></details>
 <details><summary>İşlemler</summary><ul><li><b>İnşaat / Ev sat:</b> Tam setindeki tapulara bina dik ya da yarı fiyatına sat.</li><li><b>İpotek:</b> Tapunun yarı fiyatını al; o tapudan kira alınmaz. Kaldırmak %10 faizlidir. Binalı renk ipotek edilemez.</li><li><b>Takas:</b> Para, çark hakkı ve tapu teklif et. Teklif karşı oyuncunun telefonuna gider; kabul ederse hemen yapılır.</li><li><b>Kredi:</b> ₺300 çek, ₺360 geri öde. Her Başlangıç geçişinde ₺120 taksit kesilir. En fazla iki kredi.</li><li><b>Ödeme:</b> Bankaya ya da bir oyuncuya para öde.</li><li><b>Risk çarkı:</b> Çark hakkıyla ₺50, ₺100 ya da ₺200 bas: ×2, ×3 ya da kayıp.</li></ul></details>
@@ -2668,7 +2686,15 @@ let MODEp='bank';try{MODEp=localStorage.getItem('muso3-mode')||'bank';if(!WATCH&
 const MODE=WATCH&&MODEp==='watch'?'watch':ME&&MODEp==='player'?'player':'bank';
 try{S=JSON.parse(localStorage.getItem('muso3'))}catch(e){}
 if(!S||!S.players)S=fresh();delete S.markets;S.board=S.board||'odullu';S.props.forEach(p=>p.h=p.h||0);S.players.forEach(q=>q.spins=q.spins||0);S.turn=S.turn||0;if(S.turn>=S.players.length)S.turn=0;S.opt=S.opt||{dice:false,limit:0};if(S.opt.confirm===undefined)S.opt.confirm=1;if(S.opt.hide===undefined)S.opt.hide=true;if(S.live===undefined)S.live=true;sel=S.turn;
-const save=()=>{if(MODE!=='bank')return;ensureIds();try{localStorage.setItem('muso3',JSON.stringify(S))}catch(e){}schedulePub()};
+const save=()=>{if(MODE!=='bank')return;ensureIds();try{localStorage.setItem('muso3',JSON.stringify(S))}catch(e){}try{schedAE()}catch(e){}schedulePub()};
+/* --- v3: sıra otomatik geçer (zar atıldı, karedeki işlem bitti, borç yok) --- */
+const AE_MS=3200;let aeT=null;
+function aeOk(){if(MODE!=='bank'||!S||!tracking()||S.opt.autoEnd===false||S.over||!S.players.length)return false;const t=S.turn,q=P(t),L=S.land;
+  if(!q||!S.rolled||q.cash<0||pending(t))return false;if(L&&L.k===t&&!L.done)return false;return true}
+function schedAE(){if(!aeOk()){if(aeT){clearTimeout(aeT);aeT=null}return}if(aeT)return;const seq=S.tseq||0;
+  aeT=setTimeout(function chk(){aeT=null;if(!aeOk()||(S.tseq||0)!==seq)return;if(Date.now()<RG.until+AE_MS){aeT=setTimeout(chk,RG.until+AE_MS-Date.now()+20);return}
+    const sb=document.getElementById('sheetbg');if(sb&&sb.classList.contains('open')){aeT=setTimeout(chk,1500);return}
+    endTurn()},AE_MS+Math.max(0,RG.until-Date.now()))}
 const snap=()=>{undo.push(JSON.stringify(S));if(undo.length>40)undo.shift()};
 
 let actx;
@@ -2910,7 +2936,7 @@ function setup(){
   S.players.forEach((q,k)=>{hs[10+k]=()=>startPair('player',k);hs[20+k]=()=>{if(S.players.length<=2)return;snap();removePlayer(k);done();setup()};
     h+=`<div class="prow"><input data-pn="${k}" value="${esc(q.name)}" aria-label="Oyuncu adı"><select data-pr="${k}" aria-label="Ödül">${roleOpts(q.role)}</select><span class="row" style="flex-wrap:nowrap">${btn(10+k,q.card?'Kart ✓':'Kart','b-ghost')}${btn(20+k,'✕','b-ghost')}</span></div>`});
   h+=`<p>${Object.entries(ROLES).map(([k,v])=>`<b>${v[0]}:</b> ${v[1]}`).join('<br>')}</p>`;
-  h+=`<div class="col">${S.players.length<6?btn(0,'+ Oyuncu ekle','b-ghost'):''}<label>Tahta <select id="brd">${Object.entries(BOARDS).map(([k,v])=>`<option value="${k}"${k===S.board?' selected':''}>${v.name}</option>`).join('')}</select></label>${btn(1,'Tapu kartlarını sırayla eşle','b-ghost')}${btn(4,'Tapu isim ve fiyatlarını düzenle','b-ghost')}${btn(5,'Şans kartlarını düzenle','b-ghost')}<label>Oyuncu telefonları (canlı bağlantı) <select id="lv"><option value="1"${S.live?' selected':''}>Açık</option><option value="0"${S.live?'':' selected'}>Kapalı</option></select></label><label>Bankada bakiyeler <select id="hd"><option value="1"${S.opt.hide?' selected':''}>Gizli (her oyuncu kendi telefonunda görür)</option><option value="0"${S.opt.hide?'':' selected'}>Açık</option></select></label><label>Ödeme onayı <select id="cf">${['Kapalı: işlemler doğrudan yapılır','Kart ya da QR (kartsız onay da var)','Kart ya da QR zorunlu'].map((t,i)=>`<option value="${i}"${S.opt.confirm===i?' selected':''}>${t}</option>`).join('')}</select></label><label>Bu telefondaki oyuncu (bankacı) <select id="meS">${S.players.map(q=>`<option value="${esc(q.id||'')}"${q.id===S.me?' selected':''}>${esc(q.name)}</option>`).join('')}</select></label><label>Başlangıçta tapu dağıtımı <select id="dl"><option value="1"${S.opt.deal?' selected':''}>Her oyuncuya 2 rastgele tapu</option><option value="0"${S.opt.deal?'':' selected'}>Yok</option></select></label><label>Oyun sonu <select id="fe"><option value="1"${S.opt.fast?' selected':''}>İkinci iflasta biter</option><option value="0"${S.opt.fast?'':' selected'}>Tek oyuncu kalınca biter</option></select></label><label>Tahta takibi (konumlar, telefondan zar) <select id="tk"><option value="0"${S.opt.track?'':' selected'}>Kapalı</option><option value="1"${S.opt.track?' selected':''}>Açık (sadece klasik tahta)</option></select></label><label>Uygulama zarı <select id="dz"><option value="0"${S.opt.dice?'':' selected'}>Kapalı (gerçek zar)</option><option value="1"${S.opt.dice?' selected':''}>Açık: iki zar, çift ve hapis kuralı</option></select></label><label>Süre limiti <select id="lim">${[0,30,45,60,90,120].map(m=>`<option value="${m}"${m===S.opt.limit?' selected':''}>${m?m+' dakika':'Yok'}</option>`).join('')}</select></label><label>Başlangıç parası <input id="stA" type="number" value="${S.start}"></label><label>Başlangıç'tan geçiş <input id="goA" type="number" value="${S.go}"></label>${btn(2,'Kaydet','b-main')}${btn(3,'Her şeyi sıfırla ve herkese başlangıç parası ver','b-ghost')}</div>`;
+  h+=`<div class="col">${S.players.length<6?btn(0,'+ Oyuncu ekle','b-ghost'):''}<label>Tahta <select id="brd">${Object.entries(BOARDS).map(([k,v])=>`<option value="${k}"${k===S.board?' selected':''}>${v.name}</option>`).join('')}</select></label>${btn(1,'Tapu kartlarını sırayla eşle','b-ghost')}${btn(4,'Tapu isim ve fiyatlarını düzenle','b-ghost')}${btn(5,'Şans kartlarını düzenle','b-ghost')}<label>Oyuncu telefonları (canlı bağlantı) <select id="lv"><option value="1"${S.live?' selected':''}>Açık</option><option value="0"${S.live?'':' selected'}>Kapalı</option></select></label><label>Bankada bakiyeler <select id="hd"><option value="1"${S.opt.hide?' selected':''}>Gizli (her oyuncu kendi telefonunda görür)</option><option value="0"${S.opt.hide?'':' selected'}>Açık</option></select></label><label>Ödeme onayı <select id="cf">${['Kapalı: işlemler doğrudan yapılır','Kart ya da QR (kartsız onay da var)','Kart ya da QR zorunlu'].map((t,i)=>`<option value="${i}"${S.opt.confirm===i?' selected':''}>${t}</option>`).join('')}</select></label><label>Bu telefondaki oyuncu (bankacı) <select id="meS">${S.players.map(q=>`<option value="${esc(q.id||'')}"${q.id===S.me?' selected':''}>${esc(q.name)}</option>`).join('')}</select></label><label>Başlangıçta tapu dağıtımı <select id="dl"><option value="1"${S.opt.deal?' selected':''}>Her oyuncuya 2 rastgele tapu</option><option value="0"${S.opt.deal?'':' selected'}>Yok</option></select></label><label>Oyun sonu <select id="fe"><option value="1"${S.opt.fast?' selected':''}>İkinci iflasta biter</option><option value="0"${S.opt.fast?'':' selected'}>Tek oyuncu kalınca biter</option></select></label><label>Sıra geçişi <select id="ae"><option value="1"${S.opt.autoEnd!==false?' selected':''}>Otomatik (zar ve karedeki işlem bitince)</option><option value="0"${S.opt.autoEnd===false?' selected':''}>Elle (Sırayı bitir düğmesi)</option></select></label><label>Tahta takibi (konumlar, telefondan zar) <select id="tk"><option value="0"${S.opt.track?'':' selected'}>Kapalı</option><option value="1"${S.opt.track?' selected':''}>Açık (sadece klasik tahta)</option></select></label><label>Uygulama zarı <select id="dz"><option value="0"${S.opt.dice?'':' selected'}>Kapalı (gerçek zar)</option><option value="1"${S.opt.dice?' selected':''}>Açık: iki zar, çift ve hapis kuralı</option></select></label><label>Süre limiti <select id="lim">${[0,30,45,60,90,120].map(m=>`<option value="${m}"${m===S.opt.limit?' selected':''}>${m?m+' dakika':'Yok'}</option>`).join('')}</select></label><label>Başlangıç parası <input id="stA" type="number" value="${S.start}"></label><label>Başlangıç'tan geçiş <input id="goA" type="number" value="${S.go}"></label>${btn(2,'Kaydet','b-main')}${btn(3,'Her şeyi sıfırla ve herkese başlangıç parası ver','b-ghost')}</div>`;
   hs[0]=()=>{readSetup();S.players.push({name:'Oyuncu '+(S.players.length+1),role:'lucky',cash:S.start,debt:0,spins:1,card:null});done();setup()};
   hs[1]=()=>{readSetup();startPair('prop',0)};
   hs[2]=()=>{readSetup();close();done()};
@@ -2920,7 +2946,7 @@ function setup(){
 function readSetup(){document.querySelectorAll('[data-pn]').forEach(el=>{P(+el.dataset.pn).name=el.value.trim().slice(0,16)||'Oyuncu'});
   document.querySelectorAll('[data-pr]').forEach(el=>P(+el.dataset.pr).role=el.value);
   const a=+($('stA')||{}).value,g=+($('goA')||{}).value;if(a>0)S.start=a;if(g>0)S.go=g;
-  if($('dz'))S.opt.dice=$('dz').value==='1';if($('meS')&&$('meS').value)S.me=$('meS').value;if($('dl'))S.opt.deal=$('dl').value==='1';if($('fe'))S.opt.fast=$('fe').value==='1';if($('tk'))S.opt.track=$('tk').value==='1';if($('cf'))S.opt.confirm=+$('cf').value;if($('hd'))S.opt.hide=$('hd').value==='1';if($('lv')){const lv=$('lv').value==='1';if(lv!==S.live){S.live=lv;if(lv){subInbox();schedulePub()}else{if(inES){inES.close();inES=null}}setLive('')}}
+  if($('dz'))S.opt.dice=$('dz').value==='1';if($('meS')&&$('meS').value)S.me=$('meS').value;if($('dl'))S.opt.deal=$('dl').value==='1';if($('fe'))S.opt.fast=$('fe').value==='1';if($('tk'))S.opt.track=$('tk').value==='1';if($('ae'))S.opt.autoEnd=$('ae').value==='1';if($('cf'))S.opt.confirm=+$('cf').value;if($('hd'))S.opt.hide=$('hd').value==='1';if($('lv')){const lv=$('lv').value==='1';if(lv!==S.live){S.live=lv;if(lv){subInbox();schedulePub()}else{if(inES){inES.close();inES=null}}setLive('')}}
   if($('lim')){const lm=+$('lim').value;if(lm!==S.opt.limit){S.opt.limit=lm;S.endAt=lm?Date.now()+lm*60e3:null;S.timeUp=false;log(lm?`Süre limiti: ${lm} dakika, şimdi başladı`:'Süre limiti kaldırıldı')}}
   const bd=$('brd')&&$('brd').value;if(bd&&BOARDS[bd]&&bd!==S.board){snap();S.board=bd;S.props=mkProps(bd);pendingProp=null;log('Tahta değişti: '+BOARDS[bd].name+' (tapular sıfırlandı)');toast('Tahta değişti, tapular sıfırlandı')}save()}
 function editProps(){sheet(`<h3>Tapular</h3><div class="col">${S.props.map((p,k)=>`<div class="prow" style="grid-template-columns:14px minmax(0,1fr) 90px"><span class="dot" style="background:${COLORS[p.color][1]}"></span><input data-en="${k}" value="${esc(p.name)}"><input data-ep="${k}" type="number" value="${p.price}"></div>`).join('')}${btn(0,'Kaydet','b-main')}</div>`,
@@ -3222,19 +3248,19 @@ function roll2(t,remote){const q=P(t);
   if(q&&q.cash<0){note(t,dlockMsg(q));if(!remote){toast(`${q.name} borç modunda: önce ${fmt(-q.cash)} borcunu kapatmalı`);beep(false)}save();return}
   if(pending(t)){note(t,'Önce bu karedeki işlemi bitir');if(!remote){toast('Önce bu karedeki işlemi bitir');beep(false)}save();return}
   if(S.rolled){note(t,'Bu tur zar atıldı, sırayı bitir');if(!remote){toast('Bu tur zar atıldı. Sırayı bitir.');beep(false)}save();return}
-  snap();const d1=1+Math.floor(Math.random()*6),d2=1+Math.floor(Math.random()*6),dbl=d1===d2,tot=d1+d2;S.lastRoll=[d1,d2];S.lastDice=tot;
+  snap();const d1=1+Math.floor(Math.random()*6),d2=1+Math.floor(Math.random()*6),dbl=d1===d2,tot=d1+d2;S.lastRoll=[d1,d2];S.lastDice=tot;S.roll={s:((S.roll&&S.roll.s)||0)+1,id:q.id,d:[d1,d2],n:tot,to:((q.pos||0)+tot)%(SQ().length||40)};
   log(`${q.name} zar attı: ${d1} + ${d2} = ${tot}${dbl?' (çift)':''}`);
   if(q.role==='traveller'){const n=(d1===6)+(d2===6);if(n)bonus(t,50*n,'6 attı')}
   if(q.jailed){if(dbl){q.jailed=false;q.jt=0;log(`${q.name} çift atıp hapisten çıktı`)}
     else{q.jt=(q.jt||0)+1;if(q.jt>=3){q.jailed=false;q.jt=0;move(t,null,50,'Hapisten çıkış (3. deneme)')}
-      else{S.rolled=true;S.land={k:t,sq:JI(),kind:'jail',done:true,name:'Hapis'};note(t,`Çift gelmedi, hapistesin (${q.jt}/3)`);lcd(`ZAR · ${q.name}`,`${FACE[d1]} ${FACE[d2]}  ${tot}`,`Hapiste kaldı (${q.jt}/3)`);beep(false);done();return}}
+      else{S.roll.n=0;S.rolled=true;S.land={k:t,sq:JI(),kind:'jail',done:true,name:'Hapis'};note(t,`Çift gelmedi, hapistesin (${q.jt}/3)`);lcd(`ZAR · ${q.name}`,`${FACE[d1]} ${FACE[d2]}  ${tot}`,`Hapiste kaldı (${q.jt}/3)`);beep(false);done();return}}
     S.rolled=true;S.dbl=0}
   else{if(dbl)S.dbl=(S.dbl||0)+1;
-    if(dbl&&S.dbl>=3){sendJail(t);note(t,'Üç çift üst üste: hapse girdin');lcd('3 ÇİFT ÜST ÜSTE!','HAPSE GİR',q.name);beep(false);done();return}
+    if(dbl&&S.dbl>=3){S.roll.n=0;sendJail(t);note(t,'Üç çift üst üste: hapse girdin');lcd('3 ÇİFT ÜST ÜSTE!','HAPSE GİR',q.name);beep(false);done();return}
     S.rolled=!dbl}
   advance(t,tot);const L=S.land;
   lcd(`ZAR · ${q.name} · ${FACE[d1]} ${FACE[d2]} ${tot}`,sqName(q.pos),L.kind==='buy'?`Sahipsiz · ${fmt(L.amt)}`:L.kind==='rent'?`Kira ${fmt(L.amt)} → ${L.to}`:L.kind==='tax'?`${L.name} · ${fmt(L.amt)}`:L.kind==='rare'?`NADİR: ${S.card.title}`:L.kind==='card'?`${S.card.deck}: ${S.card.title}`:L.kind==='jail'?'Hapse girdi':dbl&&!S.rolled?'Çift! Tekrar atacak':'');beep();
-  done();if(!remote)openLand(t)}
+  done();if(!remote)setTimeout(()=>openLand(t),Math.max(0,RG.until-Date.now()))}
 function openLand(t){const L=S.land;if(!L||L.k!==t)return;
   if(S.card&&S.card.id===P(t).id&&S.card.seq!==openLand.seen){openLand.seen=S.card.seq;const c=S.card;
     return cardSheet(c,()=>{close();openLand(t)})}
@@ -3294,7 +3320,7 @@ function execAuto(k,m){const q=P(k),d=m.d||{},L=S.land,mine=L&&L.k===k;if(!q)ret
 
 /* --- v3: oyuncu ekranı, harita, sekmeler --- */
 let G=null,MYI=-1,MINE=null,pES=null,pStatus='bağlanıyor',TAB='ben';
-function gObj(){return {tr:tracking()?1:0,ro:S.rolled?1:0,db:S.dbl||0,lr:S.lastRoll||null,ld:S.land||null,cd:S.card||null,ms:S.msg||null,tq:S.tseq||0,of:S.offers||[],ov:S.over||null,sp:S.spin||null}}
+function gObj(){return {rl:S.roll||null,ae:aeOk()?1:0,tr:tracking()?1:0,ro:S.rolled?1:0,db:S.dbl||0,lr:S.lastRoll||null,ld:S.land||null,cd:S.card||null,ms:S.msg||null,tq:S.tseq||0,of:S.offers||[],ov:S.over||null,sp:S.spin||null}}
 const GV=()=>MODE==='bank'?gObj():(S.GG||{});
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 function viewSync(){if(MODE!=='bank')return;let k=S.players.findIndex(q=>q.id===S.me);if(k<0&&S.players.length){k=0;S.me=S.players[0].id}MYI=k;MINE=k>=0?{c:P(k).cash,d:P(k).debt||0}:null}
@@ -3322,7 +3348,7 @@ async function onState(txt){let m;try{m=JSON.parse(txt)}catch(e){return}if(!m||m
   const bp=(BOARDS[m.b]||BOARDS.hizli).props;
   S={board:m.b,turn:m.turn,players:m.pl.map(q=>({id:q.id,name:q.n,role:q.r,spins:q.s,cash:0,debt:0,pos:q.p||0,jailed:!!q.j,jt:q.j?q.j-1:0})),props:m.pr.map(([n,c,p,o,h,mm],i)=>({name:n,color:c,price:p,owner:o,h,m:!!mm,...(bp[i]&&bp[i][3]&&bp[i][1]===c?{r:bp[i][3]}:{})})),log:m.lg||[],opt:{track:!!(m.g&&m.g.tr)},GG:m.g||{}};
   MYI=ME&&MODE==='player'?S.players.findIndex(q=>q.id===ME.id):-1;MINE=null;if(MYI>=0){try{MINE=await dec(ME.tk,m.pl[MYI].x)}catch(e){}}
-  if(G!==m)return;pStatus='bağlı';if(MODE==='watch'){rland();sndCheck();return}rpv();rmap();sndCheck();evCheck();fxCheck()}
+  if(G!==m)return;pStatus='bağlı';rgNew();if(MODE==='watch'){rland();sndCheck();return}rpv();rmap();sndCheck();if(rgPhase()==='free'){evCheck();fxCheck()}}
 async function sendReq(type,d,quiet){close();try{const body={v:3,from:ME.id,type,d,ts:Date.now()};body.sig=b64(new Uint8Array(await crypto.subtle.sign('HMAC',await hkey(ME.tk),new TextEncoder().encode(JSON.stringify(body)))));
   const r=await netPub(ME.room,'in',JSON.stringify(body),false);
   if(r.ok){beep();rpv.wait=type;rpv()}else{beep(false);toast(r.status===429?'Servis sınırı: biraz bekleyip tekrar dene':'Gönderilemedi')}}catch(e){beep(false);toast('Gönderilemedi, bağlantını kontrol et')}}
@@ -3350,9 +3376,10 @@ function debtPanel(){if(!MINE||MINE.c>=0)return '';const d=-MINE.c;
   const L=MINE.c+S.props.reduce((s,p)=>p.owner!==MYI?s:s+(p.h||0)*(HCOST[p.color]||0)/2+(p.m?0:mVal(p)),0);
   return `<div class="ccard debtc"><b>BORÇ MODU · ${esc(fmt(d))}</b>Borcunu kapatmadan zar atamaz, sırayı bitiremez, tapu alamaz, inşaat yapamaz ve çark çeviremezsin. Ev sat, ipotek et, takas yap ya da kredi çek; bakiye ₺0'a çıkınca kilit kendiliğinden kalkar.<br><small>${L>=0?`Binalarını satıp tapularını ipotek etsen ${esc(fmt(L))} artıya geçersin.`:`Her şeyini satsan bile ${esc(fmt(-L))} eksik kalıyor: takas dene ya da iflas et.`}</small></div>
   <div class="acts dacts">${[['sellh','Ev sat','yarı fiyatına'],['mort','İpotek','tapu karşılığı'],['trade','Takas','teklif gönder'],['loan','Kredi','₺300'],...(L<0?[['bankrupt','İflas','oyundan çık']]:[])].map(([k,a,b])=>`<button data-a="${k}"${k==='bankrupt'?' class="red"':''}><b>${a}</b><span>${b}</span></button>`).join('')}</div>`}
-function turnPanel(){const g=GV();if(!S.opt.track)return '';const me=P(MYI),L=g.ld,my=S.turn===MYI;
-  if(!my){const tn=P(S.turn);return `<div class="ccard" style="background:var(--card);color:var(--ink);margin-top:16px"><b>Sıra: ${esc(tn?tn.name:'')}</b>Konumun: ${esc(sqName(me.pos||0))}${me.jailed?' (hapiste)':''}</div>`}
-  const dice=g.lr?`${FACE[g.lr[0]]} ${FACE[g.lr[1]]} = ${g.lr[0]+g.lr[1]}`:'';let h='',b=[];const w=rpv.wait;rpv.wait=null;
+function turnPanel(cp){const g=GV();if(!S.opt.track)return '';const me=P(MYI),L=g.ld,my=S.turn===MYI;if(!me)return '';
+  if(!my){if(cp)return MINE&&MINE.c<0?`<div class="mact debt"><div class="mtx"><b>Borç modu · ${esc(fmt(-MINE.c))}</b> Ben sekmesinden borcunu kapat.</div></div>`:'';const tn=P(S.turn);return `<div class="ccard" style="background:var(--card);color:var(--ink);margin-top:16px"><b>Sıra: ${esc(tn?tn.name:'')}</b>Konumun: ${esc(sqName(me.pos||0))}${me.jailed?' (hapiste)':''}</div>`}
+  {const ph=rgPhase();if(ph!=='free'){const tt=ph==='dice'?'Zar atılıyor…':'Piyonun ilerliyor…';return cp?`<div class="mact"><div class="mtx"><b>${tt}</b></div></div>`:`<div class="ccard" style="margin-top:16px"><b>${tt}</b>Seçenekler piyon durunca çıkacak.</div>`}}
+  const dice=g.lr?`${FACE[g.lr[0]]} ${FACE[g.lr[1]]} = ${g.lr[0]+g.lr[1]}`:'';let h='',b=[];const w=rpv.wait;if(!cp)rpv.wait=null;
   const mineL=L&&L.k===MYI,pend=mineL&&!L.done&&['buy','rent','tax','rare'].includes(L.kind);
   if(me.jailed&&!g.ro){h=`<b>Hapistesin (${me.jt}/3 deneme)</b>₺50 ödeyip çıkabilir ya da çift için zar atabilirsin. Üçüncü denemede çift gelmezse ₺50 ödeyip çıkarsın.`;b=[['jailpay','₺50 öde ve çık','b-main'],['roll','Çift için zar at','b-gold']]}
   else if(!g.ro&&!pend&&!(mineL&&L.kind==='park'&&!L.done)){h=`<b>Sıra sende!</b>${g.db?'Çift attın, bir daha at. ':''}Konumun: ${esc(sqName(me.pos||0))}`;b=[['roll','Zar at','b-gold']]}
@@ -3367,8 +3394,9 @@ function turnPanel(){const g=GV();if(!S.opt.track)return '';const me=P(MYI),L=g.
       else if(L.kind==='free')h+=esc(L.info||'');
       else if(L.kind==='card'&&g.cd)h+=`${esc(g.cd.deck)}: <b style="display:inline;font-size:inherit">${esc(g.cd.title)}</b> · ${esc(g.cd.text)}`;
       else if(L.kind==='jail')h+='Hapistesin.';}
-    if(!pend){if(!g.ro&&!me.jailed)b.push(['roll','Tekrar zar at (çift)','b-gold']);else b.push(['end','Sırayı bitir','b-gold'])}}
+    if(!pend){if(!g.ro&&!me.jailed)b.push(['roll','Tekrar zar at (çift)','b-gold']);else{b.push(['end',g.ae?'Sırayı şimdi bitir':'Sırayı bitir',g.ae?'b-ghost':'b-gold']);if(g.ae&&!(MINE&&MINE.c<0))h+='<br><i>Sıra birkaç saniye içinde otomatik geçecek.</i>'}}}
   if(MINE&&MINE.c<0){const n=b.length;b=b.filter(([k])=>!DLOCK.has(k));if(b.length<n)h+='<br><i>Borcun kapanınca devam edebilirsin.</i>'}
+  if(cp)return `<div class="mact${MINE&&MINE.c<0?' debt':''}"><div class="mtx">${h}${w?' <i>İşleniyor…</i>':''}</div>${b.length?`<div class="mbtns">${b.map(([k,t,c])=>`<button data-g="${k}" class="${c}">${t}</button>`).join('')}</div>`:''}</div>`;
   return `<div class="ccard" style="margin-top:16px">${h}${w?'<br><i>İşleniyor…</i>':''}</div><div class="col">${b.map(([k,t,c])=>`<button data-g="${k}" class="${c}" style="min-height:56px;font-size:17px">${t}</button>`).join('')}</div>`}
 function pvClick(e){const t=e.target.closest('button');if(!t)return;if(t.id==='toBank')return toBank();
   if(t.id==='fsBtn')return goFull(false);if(t.id==='sndT'){SNDON=!SNDON;try{localStorage.setItem('muso3-snd',SNDON?'1':'0')}catch(e){}if(SNDON)sfx('turn');return rpv()}if(t.id==='fxT'){FXON=!FXON;try{localStorage.setItem('muso3-fx',FXON?'1':'0')}catch(e){}return rpv()}if(t.id==='fxG'){const f=FXON;FXON=true;fxPlay(true,3,'SET TAMAM!','Böyle görünecek');FXON=f;return}if(t.id==='fxB'){const f=FXON;FXON=true;fxPlay(false,3,'KİRA ÖDEDİN','−₺550');FXON=f;return}if(MYI<0||(MODE!=='bank'&&!G))return;
@@ -3425,12 +3453,37 @@ function boardInner(rot){const Ls=SQ(),n=Ls.length,s=n/4,gz=s+1,g=GV(),L=g.ld;
       inner=`<i class="band" style="background:${COLORS[p.color][1]}"></i><span class="nm sm">${esc(p.name)}</span>`+(S.board==='hizli'&&LM[sq]?`<span class="bw">${bld(sq,p.h||0,false)}</span>${hdots(p.h||0)}`:(p.h?houses(p.h):p.owner===null?`<span class="pz">${fmt(p.price)}</span>`:''))}
     else if(Array.isArray(sq)){cls+=' spc';inner=`<span class="nm">${esc(sq[2])}</span><span class="pz">${fmt(sq[1])}</span>`}
     else{cls+=['go','jail','park','gj'].includes(sq)?' cor':' spc';inner=`<span class="nm">${SQLBL[sq]||''}</span>`}
-    if(L&&L.sq===i)cls+=' hit';return `<button class="${cls}" data-sq="${i}" style="${st}"><span class="in"${rot?` style="transform:rotate(${RANG[side]}deg)"`:''}>${inner}</span></button>`}).join('');
+    if(L&&L.sq===i&&rgPhase()==='free')cls+=' hit';return `<button class="${cls}" data-sq="${i}" style="${st}"><span class="in"${rot?` style="transform:rotate(${RANG[side]}deg)"`:''}>${inner}</span></button>`}).join('');
   const tn=P(S.turn),cd=g.cd;
-  const mid=`<div class="mid" style="grid-row:2/${gz};grid-column:2/${gz}"><b class="mt">MUSOPOLY</b><span>Sıra: <b>${esc(tn?tn.name:'')}</b></span>${g.lr?`<span class="dice">${FACE[g.lr[0]]}${FACE[g.lr[1]]}</span>`:''}${L?`<span>${esc(P(L.k)?P(L.k).name:'')} → ${esc(sqName(L.sq))}</span>`:''}${cd?`<span class="mcd${cd.rare?' rare':''}">${cd.rare?'NADİR · ':esc(cd.deck)+': '}${esc(cd.title)}</span>`:''}</div>`;
+  const mid=`<div class="mid" style="grid-row:2/${gz};grid-column:2/${gz}"><b class="mt">MUSOPOLY</b><span>Sıra: <b>${esc(tn?tn.name:'')}</b></span>${g.lr&&rgPhase()!=='dice'?`<span class="dice">${FACE[g.lr[0]]}${FACE[g.lr[1]]}</span>`:''}${L&&rgPhase()==='free'?`<span>${esc(P(L.k)?P(L.k).name:'')} → ${esc(sqName(L.sq))}</span>`:''}${cd&&rgPhase()==='free'?`<span class="mcd${cd.rare?' rare':''}">${cd.rare?'NADİR · ':esc(cd.deck)+': '}${esc(cd.title)}</span>`:''}</div>`;
   return {gz,html:cells+mid}}
 /* piyon katmanı: her kareye adım adım yürür */
 const RM2=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+/* --- v3: zar animasyonu + piyon yürüyene kadar seçenekleri beklet --- */
+const DICE_MS=1150;let RG={seq:null,de:0,until:0,t1:null,t2:null};
+const rgPhase=()=>{const n=Date.now();return n<RG.de?'dice':n<RG.until?'walk':'free'};
+function rgNew(){const g=GV(),r=g.rl,s=r?r.s:0;if(RG.seq===null){RG.seq=s;return}if(s===RG.seq)return;RG.seq=s;if(!r)return;
+  const now=Date.now(),q=S.players.find(x=>x.id===r.id),jump=r.n>0&&q&&(q.pos||0)!==r.to;RG.via=r.n>0&&r.to!=null?{id:r.id,to:r.to}:null;
+  RG.de=now+DICE_MS;RG.until=RG.de+Math.min(r.n||0,12)*190+450+(jump?900:0);
+try{diceShow(r.d,q?q.name:'')}catch(e){}
+  clearTimeout(RG.t1);clearTimeout(RG.t2);RG.t1=setTimeout(rgRefresh,DICE_MS+30);RG.t2=setTimeout(rgRefresh,RG.until-now+30)}
+function rgRefresh(){try{if(MODE==='watch')rland();else if(MODE==='bank')render();else{rpv();rmap();evCheck();fxCheck()}}catch(e){console.error(e)}}
+const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+const DROT={1:[0,0],6:[0,180],2:[0,-90],5:[0,90],3:[-90,0],4:[90,0]};
+function diceShow(d,name){if(!d||typeof document==='undefined'||!document.body)return;let ov=document.getElementById('diceov');
+  if(!ov){ov=document.createElement('div');ov.id='diceov';const face=v=>`<div class="face f${v}">${PIPS[v].map(c=>`<i style="grid-row:${Math.ceil(c/3)};grid-column:${(c-1)%3+1}"></i>`).join('')}</div>`;
+    const die=`<div class="die"><div class="cube">${[1,2,3,4,5,6].map(face).join('')}</div></div>`;
+    ov.innerHTML=`<div class="dname"></div><div class="dpair">${die}${die}</div><div class="dsum"></div>`;document.body.appendChild(ov)}
+  clearTimeout(ov._t);ov.hidden=false;ov.classList.remove('hide');ov.querySelector('.dname').textContent=name?name+' zar atıyor':'Zar';const sm=ov.querySelector('.dsum');sm.textContent='';sm.classList.remove('on');
+  const dies=ov.querySelectorAll('.die'),rm=RM2();
+  dies.forEach((el,i)=>{const v=d[i],[fx,fy]=DROT[v],cu=el.querySelector('.cube'),end=`rotateX(${fx}deg) rotateY(${fy}deg)`;
+    if(rm||!cu.animate){cu.style.transform=end;return}
+    const sx=(2+Math.floor(Math.random()*2))*360*(Math.random()<.5?-1:1)+Math.floor(Math.random()*4)*90,sy=(2+Math.floor(Math.random()*2))*360+Math.floor(Math.random()*4)*90;
+    cu.style.transform=end;
+    cu.animate([{transform:`rotateX(${fx+sx}deg) rotateY(${fy+sy}deg)`},{transform:end}],{duration:850,easing:'cubic-bezier(.15,.75,.25,1)'});
+    const side=i?1:-1;el.animate([{transform:`translate(${side*30}vw,-38vh) scale(.5)`,opacity:.2},{offset:.5,transform:'translate(0,0) scale(1.08)',opacity:1},{offset:.7,transform:'translate(0,-22px) scale(1)'},{offset:.85,transform:'translate(0,0)'},{offset:.93,transform:'translate(0,-6px)'},{transform:'none'}],{duration:850,easing:'ease-out',delay:i*60})});
+  setTimeout(()=>{sm.textContent=(d[0]===d[1]?'ÇİFT! ':'')+(d[0]+d[1]);sm.classList.add('on')},rm?0:820);
+  ov._t=setTimeout(()=>{ov.classList.add('hide');ov._t=setTimeout(()=>{ov.hidden=true},260)},DICE_MS-120)}
 function tokLayer(layer,gz){const n=SQ().length,s=n/4,st=layer._st||(layer._st={});
   const rc=i=>{const sd=Math.floor(i/s),o=i%s;return sd===0?[gz,gz-o]:sd===1?[gz-o,1]:sd===2?[1,1+o]:[1+o,gz]};
   const OFF=[[-.2,-.18],[.2,-.18],[-.2,.2],[.2,.2],[0,0],[0,-.3]];
@@ -3439,9 +3492,10 @@ function tokLayer(layer,gz){const n=SQ().length,s=n/4,st=layer._st||(layer._st={
   S.players.forEach((q,k)=>{const id=q.id||('k'+k);ids.add(id);let t=st[id];
     if(!t){const el=document.createElement('div');el.className='pawn';layer.appendChild(el);t=st[id]={el,pos:q.pos||0,timers:[]};place(el,t.pos,k)}
     t.el.innerHTML=pawnSVG(k,null);t.el.title=q.name;t.el.classList.toggle('turn',k===S.turn);
-    const to=q.pos||0;if(t.pos===to){if(!t.timers.length)place(t.el,to,k);return}
+    let to=q.pos||0;if(t.pos!==to&&!t.timers.length&&rgPhase()==='dice'){place(t.el,t.pos,k);return}
+    const via=RG.via&&RG.via.id===id?RG.via:null;if(via){if(t.pos===via.to&&!t.timers.length)RG.via=null;else if(to!==via.to)to=via.to}if(t.pos===to){if(!t.timers.length)place(t.el,to,k);return}
     t.timers.forEach(clearTimeout);t.timers=[];const d=(to-t.pos+n)%n;
-    if(d>0&&d<=12&&!RM2()){t.el.classList.add('walk');for(let j=1;j<=d;j++){t.timers.push(setTimeout(()=>{place(t.el,(t.pos+1)%n,k);t.pos=(t.pos+1)%n;if(MODE==='watch'||k===MYI)sfx('step');t.el.classList.remove('hop');void t.el.offsetWidth;t.el.classList.add('hop');if(j===d){t.timers=[];setTimeout(()=>t.el.classList.remove('walk'),200)}},j*190))}}
+    if(d>0&&d<=12&&!RM2()){t.el.classList.add('walk');for(let j=1;j<=d;j++){t.timers.push(setTimeout(()=>{place(t.el,(t.pos+1)%n,k);t.pos=(t.pos+1)%n;if(MODE==='watch'||k===MYI)sfx('step');t.el.classList.remove('hop');void t.el.offsetWidth;t.el.classList.add('hop');if(j===d){t.timers=[];setTimeout(()=>t.el.classList.remove('walk'),200);if(RG.via&&RG.via.id===id){RG.via=null;const qq=S.players.find(x=>x.id===id)||q;if((qq.pos||0)!==t.pos)setTimeout(()=>{try{tokLayer(layer,gz)}catch(e){}},350)}}},j*190))}}
     else{t.el.classList.add('fly');place(t.el,to,k);t.pos=to;setTimeout(()=>t.el.classList.remove('fly'),700)}});
   Object.keys(st).forEach(id=>{if(!ids.has(id)){st[id].el.remove();delete st[id]}})}
 function drawBoard(host,rot){const Ls=SQ();if(!Ls.length){host.innerHTML='<p class="hint">Bu tahtanın haritası yok. Bankacı Kurulum’dan Dünya Kuleleri ya da Klasik tahtayı seçmeli.</p>';return}
@@ -3450,9 +3504,9 @@ function drawBoard(host,rot){const Ls=SQ();if(!Ls.length){host.innerHTML='<p cla
 const legendHTML=()=>S.players.map((q,k)=>`<span>${pawnSVG(k,20)}<b>${esc(q.name)}${k===S.turn?' <i class="sira">SIRA</i>':''}</b><small>${esc(ROLES[q.role]?ROLES[q.role][0]:'')} · ${esc(sqName(q.pos||0))}${q.jailed?' (hapiste)':''} · ${S.props.filter(p=>p.owner===k).length} tapu</small></span>`).join('');
 function rmap(){try{rmap0()}catch(e){console.error(e)}}
 function rmap0(){const el=$('mapv');if(!el)return;
-  if(!el.dataset.ok){el.dataset.ok=1;el.innerHTML=`<div class="maphd"><h2 style="margin:6px 0 10px">Harita</h2><div class="row" style="flex-wrap:nowrap;max-width:260px"><button class="b-gold" id="landBtn">Yatay harita</button><button class="b-ghost" id="fsBtn2">Tam ekran</button></div></div><div id="mapb"></div><div class="legend" id="mapl"></div><p class="hint">Bir kareye dokun: binanın büyük, animasyonlu hâli açılır. Karenin alt kenarındaki renk sahibini, taralı kare ipoteği gösterir. Yatay haritada yazılar gerçek tahtadaki gibi kenarlara döner.</p>`;
+  if(!el.dataset.ok){el.dataset.ok=1;el.innerHTML=`<div class="maphd"><h2 style="margin:6px 0 10px">Harita</h2><div class="row" style="flex-wrap:nowrap;max-width:260px"><button class="b-gold" id="landBtn">Yatay harita</button><button class="b-ghost" id="fsBtn2">Tam ekran</button></div></div><div id="mapb"></div><div id="mact"></div><div class="legend" id="mapl"></div><p class="hint">Bir kareye dokun: binanın büyük, animasyonlu hâli açılır. Karenin alt kenarındaki renk sahibini, taralı kare ipoteği gösterir. Yatay haritada yazılar gerçek tahtadaki gibi kenarlara döner.</p>`;
     $('landBtn').addEventListener('click',()=>openLand2(true));$('fsBtn2').addEventListener('click',()=>goFull(false))}
-  drawBoard($('mapb'),false);$('mapl').innerHTML=legendHTML();if(LANDON)rland()}
+  drawBoard($('mapb'),false);$('mapl').innerHTML=legendHTML();try{$('mact').innerHTML=MODE==='watch'?'':turnPanel(true)}catch(e){}if(LANDON)rland()}
 /* tam ekran */
 function fsHint(){sheet(`<h3>Tam ekran</h3><p>Bu tarayıcı tam ekranı desteklemiyor (iPhone Safari gibi).</p><p>Adres çubuğu olmadan açmak için uygulamayı ana ekrana ekle: <b>Safari</b>'de Paylaş → Ana Ekrana Ekle, <b>Chrome</b>'da ⋮ menüsü → Ana ekrana ekle / Uygulamayı yükle. Ana ekrandaki simgeden açınca adres çubuğu görünmez.</p><div class="col">${btn(0,'Tamam','b-main')}</div>`,[close])}
 function goFull(land){const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;
@@ -3468,9 +3522,10 @@ function closeLand2(){if(MODE==='watch')return;LANDON=false;$('landv').hidden=tr
 function rland(){try{rland0()}catch(e){console.error(e)}}
 function rland0(){if(!LANDON)return;const v=$('landv');
   if(!v.dataset.ok){v.dataset.ok=1;v.innerHTML=`<div class="lbox"><div id="landb" class="lboard"></div><aside class="lside" id="lside"></aside></div>`;
-    v.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='lclose')return closeLand2();if(b.id==='lsnd'){SNDON=!SNDON;try{localStorage.setItem('muso3-snd',SNDON?'1':'0')}catch(x){}if(SNDON)sfx('turn');return rland()}if(b.id==='lfs')return goFull(true);if(b.id==='lupr'){LUPR=!LUPR;try{localStorage.setItem('muso3-upr',LUPR?'1':'0')}catch(x){}return rland()}if(b.id==='lstop'){try{localStorage.setItem('muso3-mode','bank')}catch(x){}return location.reload()}mapClick(e)})}
+    v.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='lclose')return closeLand2();if(b.id==='lsnd'){SNDON=!SNDON;try{localStorage.setItem('muso3-snd',SNDON?'1':'0')}catch(x){}if(SNDON)sfx('turn');return rland()}if(b.id==='lfs')return goFull(true);if(b.id==='lupr'){LUPR=!LUPR;try{localStorage.setItem('muso3-upr',LUPR?'1':'0')}catch(x){}return rland()}if(b.id==='lstop'){try{localStorage.setItem('muso3-mode','bank')}catch(x){}return location.reload()}if(b.dataset.g||b.dataset.a)return pvClick(e);mapClick(e)})}
   layoutLand();drawBoard($('landb'),!LUPR);const g=GV(),tn=P(S.turn),L=g.ld,cd=g.cd;
-  $('lside').innerHTML=`<div class="lt">MUSOPOLY</div><div class="lturn">Sıra: <b>${esc(tn?tn.name:'')}</b></div>${g.lr?`<div class="ldice">${FACE[g.lr[0]]}${FACE[g.lr[1]]} <small>${g.lr[0]+g.lr[1]}</small></div>`:''}${L&&P(L.k)?`<div class="lland">${esc(P(L.k).name)} → <b>${esc(sqName(L.sq))}</b></div>`:''}${cd?`<div class="ccard${cd.rare?' rare':''} lcard"><b>${esc(cd.title)}</b>${esc(cd.res||cd.text)}</div>`:''}
+  let la='';try{la=MODE==='watch'?'':turnPanel(true)}catch(e){}
+  $('lside').innerHTML=`<div class="lt">MUSOPOLY</div><div class="lturn">Sıra: <b>${esc(tn?tn.name:'')}</b></div>${la}${g.lr&&rgPhase()!=='dice'?`<div class="ldice">${FACE[g.lr[0]]}${FACE[g.lr[1]]} <small>${g.lr[0]+g.lr[1]}</small></div>`:''}${L&&P(L.k)&&rgPhase()==='free'?`<div class="lland">${esc(P(L.k).name)} → <b>${esc(sqName(L.sq))}</b></div>`:''}${cd&&rgPhase()==='free'?`<div class="ccard${cd.rare?' rare':''} lcard"><b>${esc(cd.title)}</b>${esc(cd.res||cd.text)}</div>`:''}
     <div class="legend llg">${legendHTML()}</div><div class="log llog">${S.log.slice(0,4).map(t=>`<div>${esc(t)}</div>`).join('')}</div>
     <div class="row lbtn"><button class="b-ghost" id="lsnd">Ses: ${SNDON?'açık':'kapalı'}</button><button class="b-ghost" id="lupr">Yazılar: ${LUPR?'dik':'kenara'}</button><button class="b-ghost" id="lfs">Tam ekran</button>${MODE==='watch'?`<button class="b-ghost" id="lstop">İzlemeyi bırak</button>`:`<button class="b-main" id="lclose">Kapat</button>`}</div>`}
 function layoutLand(){const v=$('landv'),W=innerWidth,H=innerHeight,port=H>W;v.classList.toggle('rot',port);const w=port?H:W,h=port?W:H;
@@ -3483,7 +3538,7 @@ function watchInit(){document.title='Musopoly · Harita';$('tabbar').hidden=true
   fetch(NTFY+'muso3-'+WATCH+'/json?poll=1&since=latest').then(r=>r.text()).then(t=>{t.trim().split('\n').forEach(l=>{try{const o=JSON.parse(l);if(o.event==='message')onState(o.message)}catch(e){}})}).catch(()=>{});
   try{const es=new EventSource(NTFY+'muso3-'+WATCH+'/sse');es.onmessage=e=>{try{const o=JSON.parse(e.data);if(o.event&&o.event!=='message')return;onState(o.message)}catch(x){}}}catch(e){}}
 
-$('pv').addEventListener('click',pvClick);$('mapv').addEventListener('click',mapClick);
+$('pv').addEventListener('click',pvClick);$('mapv').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&(b.dataset.g||b.dataset.a))return pvClick(e);mapClick(e)});
 /* --- v3: ses efektleri (Web Audio ile sentezlenir, dosya gerekmez) --- */
 let SNDON=true;try{SNDON=localStorage.getItem('muso3-snd')!=='0'}catch(e){}
 let MGAIN=null,NBUF=null;
@@ -3519,7 +3574,7 @@ function sndCheck(){const g=GV(),L=g.ld,me=P(MYI),watch=MODE==='watch';
   const pr=SNS.p;SNS.p=cur;if(!pr)return;
   const mine=L&&me&&L.k===MYI;
   if(g.lr&&cur.lr!==pr.lr&&JSON.stringify(g.lr)!==(pr.lr.split('|')[0])&&(watch||mine))sfx('dice');
-  if(cur.cd!==pr.cd&&g.cd&&(watch||(me&&g.cd.id===me.id))&&!g.cd.res)setTimeout(()=>sfx(g.cd.rare?'rare':'card'),watch?900:0);
+  if(cur.cd!==pr.cd&&g.cd&&(watch||(me&&g.cd.id===me.id))&&!g.cd.res)setTimeout(()=>sfx(g.cd.rare?'rare':'card'),Math.max(0,RG.until-Date.now())+(watch?200:0));
   if(watch){if(cur.ho>pr.ho)sfx('hotel');else if(cur.hs>pr.hs)sfx('build');else if(cur.own>pr.own)sfx('buy')}}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))sfx('click')},true);
 
@@ -3587,7 +3642,7 @@ function render(){
   $('acts').innerHTML=A.map(([k,a,b])=>`<button data-a="${k}" class="${k==='go'||k==='dice'?'gold':k==='wheel'?'red':''}"><b>${a}</b><span>${b}</span></button>`).join('');
   $('hint').textContent=s?`${ROLES[s.role][0]}: ${ROLES[s.role][1]}`:'Bir oyuncuya dokun ya da banka kartını okut.';
   $('props').innerHTML=S.props.map((p,k)=>{return `<button class="pr${p.m?' mo':''}" data-t="${k}"><span class="sw" style="background:${COLORS[p.color][1]}"></span><span class="t">${esc(p.name)}${houses(p.h||0)}${p.m?'<span class="tag">İPOTEKLİ</span>':''}<small>${fmt(p.price)} · ${p.m?'kira yok':'kira '+(p.color==='ut'?'zar×'+(p.owner!==null&&nOwned(p.owner,'ut')===2?10:4):fmt(rentOf(k)))}</small></span>${p.owner!==null&&P(p.owner)?`<span class="dot" title="${esc(P(p.owner).name)}" style="background:${PCOL[p.owner%6]}"></span>`:''}</button>`}).join('');
-  if(MODE==='bank'){viewSync();if(TAB==='ben')rpv();if(TAB==='map')rmap();else if(LANDON)rland();setTimeout(()=>{sndCheck();evCheck();fxCheck()},0)}
+  if(MODE==='bank'){rgNew();viewSync();if(TAB==='ben')rpv();if(TAB==='map')rmap();else if(LANDON)rland();setTimeout(()=>{sndCheck();if(rgPhase()==='free'){evCheck();fxCheck()}},0)}
   if(S.players.length){const nx=P((S.turn+1)%S.players.length);$('endTurn').textContent=`Sırayı bitir → ${nx.name}`}
   $('log').innerHTML=S.log.length?S.log.map(t=>`<div>${esc(t)}</div>`).join(''):'<div>Henüz işlem yok.</div>';
 }
